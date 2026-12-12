@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas: one link turns your website into a show</title>
+<meta name="description" content="A single script, no dependencies. Snow settles on your headings, lights hang from them, and Santa flies over your page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --frost: #e6edf4;
+    --paper: #ffffff;
+    --ink: #14224a;
+    --soft: #4b5878;
+    --berry: #c8102e;
+    --spruce: #0f6b4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--frost);
+    color: var(--ink);
+    font: 18px/1.6 "Atkinson Hyperlegible", system-ui, sans-serif;
+    /* the diagonal stripe of an airmail envelope, for letters to the North Pole */
+    border-top: 12px solid;
+    border-image: repeating-linear-gradient(-45deg, var(--berry) 0 18px, var(--paper) 18px 30px, var(--spruce) 30px 48px, var(--paper) 48px 60px) 12;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 14rem; }
+  h1, h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.08; }
+  h1 { font-size: clamp(2.8rem, 9vw, 5.25rem); margin: 0 0 1.25rem; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 1.9rem; margin: 4rem 0 0.75rem; }
+  p { margin: 0 0 1rem; max-width: 36rem; }
+  .lede { font-size: 1.3rem; color: var(--soft); }
+  .go {
+    font: 1.5rem "Young Serif", Georgia, serif;
+    margin: 1.25rem 0 0.75rem;
+    padding: 1rem 2.4rem;
+    border: 0;
+    border-radius: 99px;
+    background: var(--berry);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #86091d;
+  }
+  .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #86091d; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #1d6fe0; outline-offset: 3px; }
+  .hint { color: var(--soft); font-size: 1rem; }
+  pre {
+    background: var(--ink);
+    color: #eaf1ff;
+    padding: 1.25rem 1.4rem;
+    border-radius: 10px;
+    overflow-x: auto;
+    font: 15px/1.7 ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  .copy {
+    font: 700 1rem "Atkinson Hyperlegible", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+  }
+  table { border-collapse: collapse; width: 100%; background: var(--paper); border-radius: 10px; font-size: 1rem; }
+  th, td { text-align: left; padding: 0.55rem 0.9rem; vertical-align: top; border-bottom: 1px solid var(--frost); }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.92em; }
+  a { color: var(--spruce); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Put Christmas on your website.</h1>
+  <p class="lede">One script and one button. Snow settles on your headings, lights hang from them, a nativity glows beneath them and Santa flies over the top.</p>
+  <button type="button" class="go" onclick="return merryChristmas();">Merry Christmas</button>
+  <p class="hint">Turn your sound up. Move the mouse to stir the snow, click the presents to open them, press Esc to stop.</p>
+
+  <h2>Add it to your site</h2>
+  <p>Download <code>merrychristmas.min.js</code>, then add these two lines.</p>
+  <pre id="snippet"><code>&lt;script src="merrychristmas.min.js"&gt;&lt;/script&gt;
+&lt;button onclick="return merryChristmas();"&gt;Merry Christmas&lt;/button&gt;</code></pre>
+  <button type="button" class="copy">Copy code</button>
+
+  <h2>Make it yours</h2>
+  <p>Set these on the script tag, as in <code>data-message="Happy holidays"</code>, or pass them in: <code>merryChristmas({ snow: 2 })</code>.</p>
+  <table>
+    <tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+    <tr><td><code>message</code></td><td><code>Merry Christmas</code></td><td>The words written in lights</td></tr>
+    <tr><td><code>blessing</code></td><td><code>Glory to God in the highest</code></td><td>Written in lights during Silent Night, or <code>false</code> to skip it</td></tr>
+    <tr><td><code>nativity</code></td><td><code>true</code></td><td>The stable, the star and the wise men</td></tr>
+    <tr><td><code>music</code></td><td>built-in carols</td><td>A URL for your own song, or <code>false</code> for silence</td></tr>
+    <tr><td><code>volume</code></td><td><code>0.6</code></td><td>0 to 1</td></tr>
+    <tr><td><code>night</code></td><td><code>0.95</code></td><td>How dark the page gets, 0 to 1</td></tr>
+    <tr><td><code>snow</code></td><td><code>1</code></td><td>Amount of snow, 0 to 3</td></tr>
+    <tr><td><code>loop</code></td><td><code>false</code></td><td>Start over when the songs end</td></tr>
+  </table>
+
+  <h2>Send it to someone</h2>
+  <p>Add <code>?merrychristmas</code> to the address of any page that has the script, and the show starts as soon as it loads. <a href="?merrychristmas">Try it here</a>.</p>
+</main>
+
+<script src="merrychristmas.js"></script>
+<script>
+  document.querySelector('.copy').addEventListener('click', function () {
+    var button = this;
+    var text = document.getElementById('snippet').textContent;
+    navigator.clipboard.writeText(text).then(
+      function () { button.textContent = 'Copied'; },
+      function () { button.textContent = 'Select the code and copy it'; }
+    );
+  });
+</script>
+</body>
+</html>
